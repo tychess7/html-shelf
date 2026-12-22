@@ -195,7 +195,7 @@ async function listing(){
  if(!v.ok)throw Error('missing');
  const list=await v.json();if(Array.isArray(list)&&list.some(safePath))return list;
  }catch{}
- const u='https://api.github.com/repos/tychess7/html-shelf/git/trees/main?recursive=1';
+ const u='https://api.github.com/repos/tychess7/html-shelf/git/trees/gh-pages?recursive=1';
  const v=await fetch(u,{cache:'no-store',credentials:'omit'});if(!v.ok)throw Error('unavailable');
  const tree=await v.json();if(!tree.tree||tree.truncated)throw Error('truncated');
  return tree.tree.filter(r=>r.type==='blob').map(r=>r.path)

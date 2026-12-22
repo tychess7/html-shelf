@@ -1,6 +1,6 @@
 # HTML Shelf
 
-[내 문서함 열기](https://tychess7.github.io/html-shelf/)　·　[문서 추가](https://tychess7.github.io/html-shelf/tools/prepare.html)　·　[GitHub 업로드](https://github.com/tychess7/html-shelf/upload/main/docs)
+[내 문서함 열기](https://tychess7.github.io/html-shelf/)　·　[문서 추가](https://tychess7.github.io/html-shelf/tools/prepare.html)　·　[GitHub 업로드](https://github.com/tychess7/html-shelf/upload/gh-pages/docs)
 
 제목과 설명으로 HTML을 검색하고, 카드를 눌러 브라우저에서 바로 읽을 수 있습니다. 책갈피는 현재 브라우저에 저장됩니다.
 
@@ -18,4 +18,4 @@
 
 ## 게시 설정
 
-GitHub **Settings → Pages**에서 **Deploy from a branch**, **main**, **/ (root)**를 선택합니다. Jekyll이 `catalog.json`에 목록을 생성합니다. 이 목록을 읽을 수 없으면 공개 GitHub API에서 파일 목록을 확인합니다. 제목은 `title`, 나머지 정보는 `description`, `archive-category`, `archive-date` 메타 태그로 읽습니다.
+GitHub **Settings → Pages**에서 **Deploy from a branch**, **gh-pages**, **/ (root)**를 선택합니다. Jekyll이 `catalog.json`에 목록을 생성합니다. 이 목록을 읽을 수 없으면 공개 GitHub API에서 파일 목록을 확인합니다. 제목은 `title`, 나머지 정보는 `description`, `archive-category`, `archive-date` 메타 태그로 읽습니다.
