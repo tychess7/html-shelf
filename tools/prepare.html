@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>문서 추가 준비 · HTML 보관함</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f4;color:#1e293b;font:15px/1.65 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.018em;word-break:keep-all;overflow-wrap:anywhere}
+a{color:#19594e;text-decoration:none}a:hover{text-decoration:underline}main{max-width:700px;margin:0 auto;padding:34px 20px 70px}
+h1,h2,p{margin:0}h1{font-size:clamp(27px,5vw,36px);line-height:1.4;letter-spacing:-.055em;margin:24px 0 5px}
+h2{font-size:18px;letter-spacing:-.035em;margin-bottom:13px;display:flex;align-items:center;gap:10px}
+p,small{color:#586574}small{font-size:13px}.back{display:inline-flex;gap:7px;align-items:center;font-size:14px;font-weight:650}
+section{margin:18px 0 0;background:white;border:1px solid #dde3de;border-radius:19px;padding:23px}
+.n{display:inline-grid;place-items:center;background:#e2f1ea;color:#19594e;font-weight:800;font-size:14px;border-radius:9px;height:29px;width:29px}
+label{display:block;font-weight:650;margin:13px 0 5px}label span{font-size:13px;font-weight:400;color:#586574;margin-left:6px}
+button,input,textarea{color:inherit;min-width:0;font:inherit;letter-spacing:inherit}input,textarea{display:block;line-height:1.5;border-radius:11px;border:1px solid #ced8d3;background:white;padding:11px 13px;width:100%}textarea{resize:vertical}
+::placeholder{color:#798582}fieldset{padding:0;margin:0;border:0;min-width:0}fieldset:disabled{opacity:.65}
+input[type=file]{padding:12px 10px;background:#f5f9f7;color:#19594e;border:1px dashed #93b3a7}
+input::file-selector-button{border:1px solid #b7cbc3;border-radius:8px;background:white;color:#19594e;font-weight:700;padding:9px 13px;cursor:pointer;margin-right:10px}
+.cols{display:grid;grid-template-columns:2fr 3fr;gap:12px}
+.btn{border:none;background:#19594e;color:#fff;display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:11px;font-weight:680;text-decoration:none;cursor:pointer;padding:10px 16px;width:100%;margin-top:14px}
+.btn:hover{background:#113f38;text-decoration:none}.btn.alt{background:#eff5f2;color:#19594e;border:1px solid #bfd5ca}.btn.alt:hover{background:#e2f1ea}
+.btn:disabled{cursor:default;opacity:.55}
+small{display:block;margin-top:7px}code{font:14px ui-monospace,monospace;color:#19594e}.msg{font-size:14px;font-weight:600;color:#19594e;margin-top:10px}.msg:empty{margin:0}.msg.error{color:#a32d24}
+:focus-visible{outline:3px solid #2b816d;outline-offset:3px}.note{padding:0 3px;font-size:13px;margin-top:16px}
+@media(max-width:540px){main{padding:20px 14px 45px}section{padding:17px}.cols{grid-template-columns:1fr;gap:0}input,textarea{font-size:16px}h1{margin-top:16px}}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../index.html">← 목록으로</a>
+<h1>문서 추가 준비</h1>
+<p>보관함에 표시할 제목과 설명을 적어 주세요. 파일은 이 기기에서만 처리됩니다.</p>
+<form id="editor">
+<section>
+<h2><span class="n">1</span> HTML 파일 선택</h2>
+<input type="file" id="file" aria-label="HTML 파일 선택" accept=".html,.htm,text/html" required>
+<small>UTF-8로 저장된 단일 HTML 파일을 선택하세요. 별도 이미지나 CSS 파일은 함께 저장되지 않습니다.</small>
+<div class="msg" id="status" aria-live="polite"></div>
+</section>
+<section>
+<h2><span class="n">2</span> 목록 정보 입력</h2>
+<fieldset id="fields" disabled>
+<label for="title">제목</label>
+<input id="title" type="text" placeholder="주말 산책 코스" required>
+<label for="desc">간단한 설명</label>
+<textarea id="desc" rows="2" placeholder="가족과 걷기 좋은 길과 소요 시간을 정리했습니다." required></textarea>
+<div class="cols">
+<div><label for="category">분류<span>선택</span></label><input id="category" type="text" placeholder="생활, 교육 등"></div>
+<div><label for="filename">저장할 파일명</label><input id="filename" type="text" placeholder="walk.html" required spellcheck="false"></div>
+</div>
+<small>한글 파일명도 가능합니다. 같은 이름의 문서가 있으면 다른 이름을 사용하세요.</small>
+<button class="btn" type="submit">HTML 사본 다운로드</button>
+<div class="msg" id="result" aria-live="polite"></div>
+</fieldset>
+</section>
+</form>
+<section>
+<h2><span class="n">3</span> GitHub에 올리기</h2>
+<p>다운로드한 사본을 <code>docs</code> 폴더에 올리고 <b>Commit changes</b>를 누르세요. 배포가 끝나면 보관함에서 확인할 수 있습니다.</p>
+<a class="btn alt" href="https://github.com/tychess7/html-shelf/upload/main/docs" rel="noopener noreferrer" target="_blank">GitHub 업로드 화면 열기 ↗</a>
+</section>
+<p class="note">공개 저장소나 공개 웹사이트에 올리는 문서는 누구나 볼 수 있습니다. 업로드 전 개인정보가 없는지 확인하고, 출처를 신뢰하는 파일만 사용하세요. 이 도구는 원본의 스크립트를 보존합니다.</p>
+</main>
+<script>
+'use strict';
+// 입력 파일은 텍스트로만 읽습니다. 원문을 DOM에 넣거나 미리보기로 실행하지 않습니다.
+function unescapeText(s) {
+  const entities = {amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',middot:'·',ndash:'–',mdash:'—',hellip:'…'};
+  return s.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/ig,(m,v)=>{
+    if(v[0]!=='#') return Object.prototype.hasOwnProperty.call(entities,v.toLowerCase())?entities[v.toLowerCase()]:m;
+    const n=v[1].toLowerCase()==='x'?parseInt(v.slice(2),16):Number(v.slice(1));
+    return n>0&&n<=0x10ffff&&!(n>=0xd800&&n<=0xdfff)?String.fromCodePoint(n):m;
+  });
+}
+function escapeText(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function attrs(tag) {
+  const map=Object.create(null);
+  const re=/([^\s=<>\/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;
+  re.exec(tag);
+  let m;
+  while((m=re.exec(tag))) {
+    const key=m[1].toLowerCase();
+    if(!Object.prototype.hasOwnProperty.call(map,key)) map[key]=unescapeText(m[2]??m[3]??m[4]??'');
+  }
+  return map;
+}
+function inspect(src) {
+  let i=0,at=0,depth=0,head=false,valid=false;
+  const spans=[],meta={title:'',description:'','archive-category':''};
+  const fail=()=>{throw new Error('HTML 머리말을 읽을 수 없습니다. 원본의 태그를 확인해 주세요.')};
+  while(i<src.length){
+    const p=src.indexOf('<',i);
+    if(p<0)break;
+    if(depth===0 && src.slice(i,p).trim())break;
+    if(src.startsWith('<!--',p)){
+      const end=src.indexOf('-->',p+4);if(end<0)fail();i=end+3;continue;
+    }
+    let quote='',end=p+1;
+    for(;end<src.length;end++){
+      const c=src[end];
+      if(quote){if(c===quote)quote=''}
+      else if(c==='"'||c==="'")quote=c;
+      else if(c==='>')break;
+    }
+    if(end===src.length)fail();
+    const tag=src.slice(p,end+1);i=end+1;
+    if(/^<!doctype\s+html\b/i.test(tag)){valid=true;if(!head)at=i;continue}
+    const found=tag.match(/^<(\/?)([a-z][\w:-]*)\b/i);
+    if(!found)continue;
+    const closing=!!found[1],kind=found[2].toLowerCase();
+    if(!depth && !closing && kind==='html'){valid=true;if(!head)at=i;continue}
+    if(!depth && !closing && kind==='head'){valid=true;head=true;at=i;continue}
+    if(!depth && (kind==='body'||(kind==='head'&&closing))){valid=true;break}
+    if(kind==='template'){depth=Math.max(0,depth+(closing?-1:1));continue}
+    if(closing)continue;
+    if(/^(title|style|script|noscript|noframes|textarea|xmp|iframe)$/.test(kind)){
+      const rx=new RegExp('</'+kind+'\\s*>','ig');rx.lastIndex=i;
+      const close=rx.exec(src);if(!close)fail();
+      if(!depth&&kind==='title'){
+        valid=true;meta.title=meta.title||unescapeText(src.slice(i,close.index)).trim();
+        spans.push([i,close.index,'title']);
+      }
+      i=rx.lastIndex;continue;
+    }
+    if(depth)continue;
+    if(kind==='meta'){
+      valid=true;
+      const a=attrs(tag),name=(a.name||'').toLowerCase();
+      if(name==='archive-date'){
+        spans.push([p,i,'']);
+      }else if(name==='description'||name==='archive-category'){
+        meta[name]=meta[name]||(a.content||'').trim();
+        spans.push([p,i,'']);
+      }else if('charset' in a||(a['http-equiv']||'').toLowerCase()==='content-type'){
+        spans.push([p,i,'']);
+      }
+    }else if(!/^(link|base|basefont|bgsound)$/.test(kind))break;
+  }
+  if(!valid)throw new Error('완전한 HTML 문서를 선택해 주세요.');
+  return {at,spans,meta};
+}
+function prepare(src,info,title,description,category) {
+  const today=new Date();
+  const date=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+  const tags=['<meta charset="utf-8">','<meta name="archive-date" content="'+date+'">'];
+  if(!info.spans.some(e=>e[2]==='title'))tags.push('<title>'+escapeText(title)+'</title>');
+  tags.push('<meta name="description" content="'+escapeText(description)+'">');
+  if(category)tags.push('<meta name="archive-category" content="'+escapeText(category)+'">');
+  let next=src;
+  for(let j=info.spans.length-1;j>=0;j--){
+    const [a,b,k]=info.spans[j];
+    next=next.slice(0,a)+(k==='title'?escapeText(title):'')+next.slice(b);
+  }
+  return next.slice(0,info.at)+'\n'+tags.join('\n')+'\n'+next.slice(info.at);
+}
+const field=id=>document.getElementById(id);
+function tell(id,msg,error=false){field(id).textContent=msg;field(id).classList.toggle('error',error)}
+let source='',info=null,version=0;
+field('file').addEventListener('change',async e=>{
+  const f=e.target.files[0],n=++version;
+  field('fields').disabled=true;source='';info=null;
+  for(const id of ['title','desc','category','filename'])field(id).value='';
+  tell('status','');tell('result','');
+  if(!f)return;
+  if(!/\.html?$/i.test(f.name)){tell('status','확장자가 .html 또는 .htm인 파일을 선택하세요.',true);return}
+  try{
+    const bytes=await f.arrayBuffer();if(n!==version)return;
+    source=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+    if(source.includes('\x00'))throw new TypeError();
+    info=inspect(source);
+    const stem=f.name.replace(/\.html?$/i,'');
+    field('title').value=info.meta.title||stem.replace(/[_-]+/g,' ');
+    field('desc').value=info.meta.description;
+    field('category').value=info.meta['archive-category'];
+    field('filename').value=stem+'.html';
+    field('fields').disabled=false;
+    tell('status','파일을 읽었습니다. 아래 내용을 확인하세요.');
+  }catch(err){
+    if(n===version)tell('status',err instanceof TypeError?'UTF-8로 저장한 HTML 파일을 선택해 주세요.':err.message,true);
+  }
+});
+field('editor').addEventListener('submit',e=>{
+  e.preventDefault();if(!info)return;
+  const [title,desc,category,file]=['title','desc','category','filename'].map(id=>field(id).value.trim());
+  if(!title||!desc){tell('result','제목과 설명을 채워 주세요.',true);return}
+  const stem=file.replace(/\.html?$/i,'').trim();
+  if(!stem||/^[._]|[. ]$|[\\/:*?"<>|\x00-\x1F\x7F]/.test(stem)||/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i.test(stem)){
+    tell('result','파일명은 한글, 영문, 숫자, 공백, 밑줄, 하이픈 등으로 작성해 주세요.',true);return;
+  }
+  const output=prepare(source,info,title,desc,category);
+  const link=document.createElement('a');
+  link.download=stem+'.html';field('filename').value=link.download;
+  const url=URL.createObjectURL(new Blob([output],{type:'text/html;charset=utf-8'}));
+  link.href=url;document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  tell('result','다운로드 폴더에서 '+link.download+' 사본을 확인한 후 아래 버튼으로 올려 주세요.');
+});
+</script>
+</body>
+</html>

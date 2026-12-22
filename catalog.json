@@ -1,0 +1,23 @@
+---
+layout: null
+---
+[
+{%- assign anydoc = false -%}
+{%- assign candidates = site.static_files | concat: site.pages -%}
+{%- for file in candidates -%}
+  {%- assign path = file.path | prepend: '/' | replace: '//', '/' -%}
+  {%- assign parts = path | split: '/' -%}
+  {%- assign folder = parts[1] -%}
+  {%- assign ext = path | split: '.' | last | downcase -%}
+  {%- assign leaf = parts | last | downcase -%}
+  {%- if folder == 'docs' -%}
+    {%- if ext == 'html' or ext == 'htm' -%}
+      {%- if parts.size == 3 or leaf == 'index.html' -%}
+        {%- if anydoc -%},{%- endif -%}
+        {{- path | remove_first: '/' | jsonify -}}
+        {%- assign anydoc = true -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+]

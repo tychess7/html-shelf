@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f7f4">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>내 문서함 · HTML Shelf</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f4;color:#1d3131;font:15px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,p{margin:0}a{text-decoration:none;color:inherit}button,input,select{font:inherit;letter-spacing:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none}a,button,select{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d69741;outline-offset:3px}
+svg{display:block;flex:none}.i{stroke:currentColor;stroke-width:1.85;fill:none;stroke-linejoin:round;stroke-linecap:round;width:19px;height:19px}
+main,header,footer{width:min(1080px,92%);margin:auto}header,.actions,.logo,.find,.tabs,.tools,.meta,.tail,.open,.tagrow,footer{display:flex;align-items:center;gap:10px}header,footer,.tools,.tail,.tagrow{justify-content:space-between}
+header{height:82px;border-bottom:1px solid #dce1dc}.logo{font-size:20px;line-height:1;font-weight:750;letter-spacing:-.05em}.logo svg{width:33px;height:33px}.actions{gap:21px;font-weight:650;font-size:14px}
+.add,.plain{display:inline-flex;gap:6px;align-items:center;justify-content:center}.add{padding:11px 18px;border-radius:11px;background:#19594e;color:white}.add:hover{background:#12483f}.plain:hover,footer a:hover{color:#127864;text-decoration:underline}
+.intro{display:flex;align-items:end;justify-content:space-between;gap:25px;margin:44px 0 30px}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;color:#327461}.intro h1{font-size:clamp(32px,5vw,46px);line-height:1.36;letter-spacing:-.065em;margin:2px 0 8px}.intro p,footer,.muted{font-size:14px;color:#596969}
+.find{background:white;padding:0 16px;border:1px solid #d8dfdb;border-radius:14px;min-height:54px;color:#516761;box-shadow:0 3px 6px #25362504;width:min(40%,400px)}.find input{width:100%;border:none;background:none;min-width:0;font-size:16px;padding:13px 0;outline:0;color:#12282a}.find:focus-within{border-color:#1c7762;box-shadow:0 0 0 3px #d9eae4}
+.tools{margin:15px 0 20px;align-items:center}.tabs{gap:7px;flex-wrap:wrap}.tabs button,.iconbtn,.actions .plain,select{min-height:41px;font-size:14px;font-weight:620}.tabs button,.iconbtn,select{display:inline-flex;gap:6px;align-items:center;justify-content:center;border-radius:11px;border:1px solid #d9dfdb;padding:8px 14px}.tabs button:hover,.iconbtn:hover{background:#edf3ed}.tabs .on{background:#e1ede7;color:#125345;border-color:#b4d2c2}.sort{display:flex;gap:8px;flex:none}select{background:#fff;padding:8px;max-width:150px}.iconbtn{padding:9px 11px}.iconbtn .i{width:17px}.state{margin-top:-8px;margin-bottom:14px;font-size:13px;color:#516b64}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(312px,100%),1fr));gap:19px}.card{position:relative;display:flex;flex-direction:column;background:white;border:1px solid #dfe4de;border-radius:19px;overflow:hidden;box-shadow:0 4px 13px #263b3204;transition:box-shadow .2s,border-color .2s,transform .2s}.card:hover{border-color:#b2c9c0;box-shadow:0 12px 24px #1d3e340d;transform:translateY(-2px)}.card .content{display:flex;flex-direction:column;flex:1;padding:19px 21px 16px}.card h2{font-size:21px;line-height:1.43;letter-spacing:-.045em;margin:10px 0}.card h2 a:after{content:'';position:absolute;inset:0;z-index:1}.card p{font-size:14px;color:#576561;line-height:1.73;margin-bottom:22px}
+.art{background:var(--bg);height:155px;position:relative;overflow:hidden}.art>svg{width:100%;height:100%}.flag{position:absolute;z-index:2;right:13px;top:13px;width:39px;height:39px;border:1px solid #fff7;border-radius:50%;background:#ffffffed;display:grid;place-items:center;color:#415950}.flag[aria-pressed=true]{color:#104838;background:#ffdf9a}.flag[aria-pressed=true] svg{fill:#104838}.tag{color:var(--tone);background:var(--tag);padding:4px 10px;border-radius:7px;font-weight:700;font-size:12px}.date{font-size:12px;color:#5e6c66;font-variant-numeric:tabular-nums}.tail{border-top:1px solid #e9ede8;font-size:13px;padding-top:14px;margin-top:auto}.open{color:#165b49;font-weight:750;gap:5px}.open .i{width:15px}.tail button{font-size:13px;position:relative;z-index:2;color:#62716f;display:flex;gap:5px;align-items:center;padding:5px 0 5px 10px}.tail button svg{width:16px}.tail button:hover{color:#163d34}
+.plus{background:transparent;border:1px dashed #b4c6bd;min-height:310px;border-radius:19px;display:flex;gap:6px;justify-content:center;align-items:center;flex-direction:column;padding:24px;text-align:center;color:#165245}.plus:hover{background:#edf4ee}.plus div{width:51px;height:51px;border-radius:16px;display:grid;place-items:center;background:#e4eee8;margin-bottom:8px}.plus b{font-size:18px}.plus .i{width:24px;height:24px}.plus p{font-size:14px;color:#566b61}
+footer{margin:42px auto;padding:18px 0;border-top:1px solid #dce1dc;flex-wrap:wrap;font-size:13px}footer a{font-weight:660}.empty{padding:50px 20px;text-align:center;border:1px dashed #ccd6cf;border-radius:18px;background:white}.empty h2{font-size:20px}.empty button{margin:14px 0 0}.empty p{margin-top:4px}.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#183d36;color:white;box-shadow:0 5px 18px #0e281830;z-index:4;padding:12px 20px;border-radius:12px;max-width:88%;width:max-content;font-size:14px}.note{color:#644510;background:#fcf0da;border-radius:12px;padding:13px 16px;font-size:14px;margin-bottom:18px}.note a{text-decoration:underline}[hidden]{display:none!important}
+@media(max-width:740px){header{height:68px}.intro{display:block;margin:26px 0 16px}.find{margin-top:20px;width:100%;min-height:48px}.intro h1{font-size:34px}.intro p{font-size:14px}.tools{flex-wrap:wrap;gap:12px}.tabs{width:100%;overflow:auto;flex-wrap:nowrap;white-space:nowrap;scrollbar-width:none}.tabs button{flex:none;padding:7px 11px;font-size:13px;min-height:38px}.sort{width:100%;align-items:center}.sort select{margin-left:auto}.sort .muted{display:block!important;margin-right:auto}.grid{gap:15px}.actions{gap:12px}.actions .plain{font-size:13px}.add{padding:9px 12px}.logo{font-size:18px;gap:6px}.logo svg{width:29px;height:29px}.iconbtn,select{font-size:13px;min-height:38px}.plus{min-height:155px}.card .content{padding:17px 19px 14px}.card h2{font-size:20px}.card p{margin-bottom:18px}.art{height:135px}footer{margin:28px auto;gap:15px}.eyebrow{font-size:11px}}
+@media(max-width:365px){.actions .plain{display:none}.intro h1{font-size:31px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header>
+<a class="logo" href="./index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#19594e"/><path d="M9 26V11h5v15m3 0V8h5v18" fill="#fff8df"/><path d="m27 26-3-13 5-1 3 13z" fill="#ffbf78"/><path d="M8 30h24" stroke="#fff8df" stroke-width="2.5" stroke-linecap="round"/></svg>HTML Shelf</a>
+<nav class="actions"><a class="plain" href="./docs/start.html">이용 방법</a><a class="add" href="./tools/prepare.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>문서 추가</a></nav></header>
+<main><div class="intro"><div><div class="eyebrow">MY COLLECTION</div><h1>내 문서함</h1><p>읽고 싶은 문서를 선택하면 새 탭에서 바로 열립니다.</p></div>
+<label class="find"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" aria-label="문서 찾기" type="search" placeholder="제목, 설명, 분류 검색"></label></div>
+<div class="tools"><div class="tabs" id="tabs"></div><div class="sort"><span id="cnt" style="display:none" class="muted"></span><select id="sort" aria-label="정렬"><option value="new">최근 등록순</option><option value="az">가나다순</option></select><button class="iconbtn" id="reload" aria-label="목록 새로고침" title="목록 새로고침"><svg class="i" viewBox="0 0 24 24"><path d="M20 10a8.5 8.5 0 1 0-1 7M20 4v6h-6"/></svg></button></div></div>
+<div id="message" class="state" role="status" hidden></div>
+<div id="grid" class="grid"></div>
+<div id="empty" class="empty" hidden><h2>조건에 맞는 문서가 없습니다.</h2><p>검색어를 바꾸거나 분류를 다시 골라 보세요.</p><button class="add" id="clear">전체 문서 보기</button></div>
+<noscript><p class="note">브라우저에서 JavaScript를 켜면 검색과 자동 목록을 사용할 수 있습니다.</p><p><a href="./docs/muwon.html">무원마을 초3 학원 안내서 열기 ↗</a></p><a href="./docs/start.html">첫 문서 올리기 ↗</a></noscript>
+</main>
+<footer><span>HTML Shelf　·　책갈피는 이 브라우저에 저장됩니다.</span><a href="https://github.com/tychess7/html-shelf" rel="noopener noreferrer" target="_blank">저장소 관리 ↗</a></footer>
+<div class="toast" role="status" hidden></div>
+<script>
+'use strict';
+const seed=[{"path": "docs/muwon.html", "title": "무원마을 3단지 초3 학원 가이드", "desc": "행신동 무원마을 3단지에서 직선거리 1km 안의 학원·공부방 151곳을 과목과 거리별로 비교합니다. 수업, 후기, 연락처와 길찾기를 담았습니다.", "cat": "교육", "date": "2026-12-22"}, {"path": "docs/start.html", "title": "첫 문서 올리기", "desc": "휴대폰이나 PC에서 HTML 파일에 제목과 설명을 붙이고, 보관함에 추가하는 방법을 안내합니다.", "cat": "사용법", "date": "2026-12-22"}];
+const $=s=>document.querySelector(s);
+const skey='html-shelf:tychess7:html-shelf:favorites';
+const glyph={pin:'M5 4Q5 3 6 3H18Q19 3 19 4V21L12 16L5 21Z',go:'M5 19L19 5M7 5H19V17',copy:'M8 8H20V21H8ZM4 15V3H16',plus:'M12 4V20M4 12H20'};
+const icon=k=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+glyph[k]+'"/></svg>';
+function elt(t,css='',s=''){const e=document.createElement(t);e.className=css;e.textContent=s;return e}
+const palette=[['#165546','#dcefe6','#175e4b'],['#fbdfb2','#fbefd8','#875423'],['#cdddf9','#e4efff','#2c528a'],['#e3d9f1','#f1eaff','#644792'],['#f3cfc0','#fdecdf','#8c442b']];
+function cover(o,a){
+ const body=o.path==='docs/muwon.html'?'<circle cx="229" cy="43" r="26" fill="#ffd58d"/><path d="M38 123Q126 58 213 90T326 95V134H38" fill="#4d8976"/><rect x="75" y="50" width="49" height="80" rx="3" fill="#ffedc8"/><rect x="81" y="43" width="37" height="8" fill="#ef955f"/><path d="M84 63H115M84 76H115M84 89H115M84 102H115" stroke="#70a798" stroke-width="7" stroke-dasharray="7 5"/><rect x="124" y="78" width="35" height="52" fill="#a3d2b6"/><path d="M196 90H261V133H196Z" fill="#f6deb3"/><path d="M193 80H262L269 97H186Z" fill="#f18d62"/><path d="M203 80L199 97M218 80L216 97M234 80L235 97M250 80L254 97" stroke="#ffeed3" stroke-width="8"/><path d="M205 133V108H217V133M226 108H251V122H226Z" fill="#447972"/><path d="M169 78Q146 54 146 42A23 23 0 1 1 192 42Q192 55 169 78" fill="#ffac78"/><circle cx="169" cy="42" r="9" fill="#fff8e9"/><path d="M48 132H293" stroke="#a5d7b6" stroke-width="4" stroke-linecap="round"/>':
+ '<circle cx="167" cy="79" r="66" fill="white" opacity=".32"/><g transform="rotate(-10 161 90)"><rect x="103" y="35" width="107" height="103" rx="7" fill="'+a[2]+'"/><path d="M115 35V138" stroke="#ffffff" stroke-opacity=".5" stroke-width="3"/></g><g transform="rotate(7 175 70)"><rect x="134" y="22" width="91" height="109" rx="7" fill="#fffdf3"/><path d="M148 45H190M148 64H207M148 76H196M148 88H204M148 100H180" fill="none" stroke="'+a[2]+'" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="M201 22V48L208 43L215 48V22" fill="#e9814f"/></g><path d="M245 78l24-37 8 5-25 37-9 5z" fill="'+a[2]+'"/>';
+ return '<svg viewBox="0 0 340 155" aria-hidden="true">'+body+'</svg>';
+}
+let favorite=new Set(),lib=seed.slice(),tab='all',timer;
+try{favorite=new Set(JSON.parse(localStorage.getItem(skey)||'[]'))}catch{}
+function say(t){let n=$('.toast');clearTimeout(timer);n.textContent=t;n.hidden=false;timer=setTimeout(()=>n.hidden=true,2300)}
+const safePath=s=>typeof s==='string'&&/^docs\/[^/\\]+(?:\/index\.html)?$/i.test(s)&&/\.html?$/i.test(s)&&s.split('/').every(p=>!['.','..'].includes(p)&&!p.startsWith('.')&&!/[\0-\x1f]/.test(p));
+const pageLink=s=>'./'+s.split('/').map(encodeURIComponent).join('/');
+function card(o){
+ const scheme=palette[o.path==='docs/muwon.html'?0:o.path==='docs/start.html'?1:2+([...o.cat].reduce((a,c)=>a+c.charCodeAt(0),0)%3)];
+ const r=elt('article','card');r.style.cssText='--bg:'+scheme[0]+';--tag:'+scheme[1]+';--tone:'+scheme[2];
+ const visual=elt('div','art');visual.innerHTML=cover(o,scheme);
+ const btn=elt('button','flag');btn.innerHTML=icon('pin');btn.setAttribute('aria-pressed',String(favorite.has(o.path)));btn.setAttribute('aria-label',o.title+' 책갈피');
+ btn.onclick=()=>{const had=favorite.has(o.path);if(had)favorite.delete(o.path);else favorite.add(o.path);
+ let stored=true;try{localStorage.setItem(skey,JSON.stringify([...favorite]))}catch{stored=false}
+ say(stored?(had?'책갈피를 해제했습니다.':'책갈피에 담았습니다.'):'이번 화면에서만 책갈피가 유지됩니다.');draw()};
+ const c=elt('div','content'),row=elt('div','tagrow');row.append(elt('span','tag',o.cat),elt('span','date',o.date?o.date.replaceAll('-','. '):'HTML'));
+ const title=elt('h2'),link=elt('a','',o.title);link.target='_blank';link.rel='noopener noreferrer';link.href=pageLink(o.path);title.append(link);
+ const tail=elt('div','tail'),go=elt('span','open','문서 열기');go.insertAdjacentHTML('beforeend',icon('go'));tail.append(go);
+ if(location.protocol==='https:'||location.protocol==='http:'){
+ const copy=elt('button','','링크 복사');copy.insertAdjacentHTML('afterbegin',icon('copy'));
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(link.href);say('문서 주소를 복사했습니다.')}catch{window.prompt('이 주소를 복사하세요.',link.href)}};tail.append(copy)}
+ c.append(row,title,elt('p','',o.desc||'등록한 설명이 없습니다.'),tail);r.append(visual,btn,c);return r
+}
+const plain=s=>s.normalize('NFKC').toLowerCase().replace(/\s/g,'');
+function draw(){
+ const query=plain($('#q').value),grid=$('#grid'),groups=$('#tabs');
+ const data=lib.filter(o=>plain([o.title,o.desc,o.cat,o.path].join(' ')).includes(query));
+ const options=[['all','전체',data.length],['fav','책갈피',data.filter(o=>favorite.has(o.path)).length],...[...new Set(lib.map(x=>x.cat))].map(cat=>['g'+cat,cat,data.filter(o=>o.cat===cat).length])];
+ if(!options.some(a=>a[0]===tab))tab='all';
+ const previous=groups.scrollLeft;groups.replaceChildren();
+ for(let [key,label,n] of options){
+   const b=elt('button',key===tab?'on':'',label+' '+n);b.setAttribute('aria-pressed',String(key===tab));b.onclick=()=>{tab=key;draw()};groups.append(b)}
+ groups.scrollLeft=previous;
+ let rows=data.filter(o=>tab==='all'||(tab==='fav'?favorite.has(o.path):tab==='g'+o.cat));
+ rows.sort((a,b)=>$('#sort').value==='az'?a.title.localeCompare(b.title,'ko'):b.date.localeCompare(a.date)||Number(a.path==='docs/start.html')-Number(b.path==='docs/start.html')||a.title.localeCompare(b.title,'ko'));
+ grid.replaceChildren(...rows.map(card));$('#cnt').textContent=rows.length+'개 문서';
+ $('#empty').hidden=!!rows.length;
+ if(!query&&tab==='all'){
+   const add=elt('a','plus');add.href='tools/prepare.html';
+   add.innerHTML='<div>'+icon('plus')+'</div><b>새 문서 추가</b><p>HTML 파일과 제목, 한 줄 설명을 준비하세요.</p>';grid.append(add)
+ }
+}
+function unescapeText(s) {
+  const entities = {amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',middot:'·',ndash:'–',mdash:'—',hellip:'…'};
+  return s.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/ig,(m,v)=>{
+    if(v[0]!=='#') return Object.prototype.hasOwnProperty.call(entities,v.toLowerCase())?entities[v.toLowerCase()]:m;
+    const n=v[1].toLowerCase()==='x'?parseInt(v.slice(2),16):Number(v.slice(1));
+    return n>0&&n<=0x10ffff&&!(n>=0xd800&&n<=0xdfff)?String.fromCodePoint(n):m;
+  });
+}
+function escapeText(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function attrs(tag) {
+  const map=Object.create(null);
+  const re=/([^\s=<>\/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;
+  re.exec(tag);
+  let m;
+  while((m=re.exec(tag))) {
+    const key=m[1].toLowerCase();
+    if(!Object.prototype.hasOwnProperty.call(map,key)) map[key]=unescapeText(m[2]??m[3]??m[4]??'');
+  }
+  return map;
+}
+function inspect(src) {
+  let i=0,at=0,depth=0,head=false,valid=false;
+  const spans=[],meta={title:'',description:'','archive-category':''};
+  const fail=()=>{throw new Error('HTML 머리말을 읽을 수 없습니다. 원본의 태그를 확인해 주세요.')};
+  while(i<src.length){
+    const p=src.indexOf('<',i);
+    if(p<0)break;
+    if(depth===0 && src.slice(i,p).trim())break;
+    if(src.startsWith('<!--',p)){
+      const end=src.indexOf('-->',p+4);if(end<0)fail();i=end+3;continue;
+    }
+    let quote='',end=p+1;
+    for(;end<src.length;end++){
+      const c=src[end];
+      if(quote){if(c===quote)quote=''}
+      else if(c==='"'||c==="'")quote=c;
+      else if(c==='>')break;
+    }
+    if(end===src.length)fail();
+    const tag=src.slice(p,end+1);i=end+1;
+    if(/^<!doctype\s+html\b/i.test(tag)){valid=true;if(!head)at=i;continue}
+    const found=tag.match(/^<(\/?)([a-z][\w:-]*)\b/i);
+    if(!found)continue;
+    const closing=!!found[1],kind=found[2].toLowerCase();
+    if(!depth && !closing && kind==='html'){valid=true;if(!head)at=i;continue}
+    if(!depth && !closing && kind==='head'){valid=true;head=true;at=i;continue}
+    if(!depth && (kind==='body'||(kind==='head'&&closing))){valid=true;break}
+    if(kind==='template'){depth=Math.max(0,depth+(closing?-1:1));continue}
+    if(closing)continue;
+    if(/^(title|style|script|noscript|noframes|textarea|xmp|iframe)$/.test(kind)){
+      const rx=new RegExp('</'+kind+'\\s*>','ig');rx.lastIndex=i;
+      const close=rx.exec(src);if(!close)fail();
+      if(!depth&&kind==='title'){
+        valid=true;meta.title=meta.title||unescapeText(src.slice(i,close.index)).trim();
+        spans.push([i,close.index,'title']);
+      }
+      i=rx.lastIndex;continue;
+    }
+    if(depth)continue;
+    if(kind==='meta'){
+      valid=true;
+      const a=attrs(tag),name=(a.name||'').toLowerCase();
+      if(name==='archive-date'){meta[name]=(a.content||'').trim();
+        spans.push([p,i,'']);
+      }else if(name==='description'||name==='archive-category'){
+        meta[name]=meta[name]||(a.content||'').trim();
+        spans.push([p,i,'']);
+      }else if('charset' in a||(a['http-equiv']||'').toLowerCase()==='content-type'){
+        spans.push([p,i,'']);
+      }
+    }else if(!/^(link|base|basefont|bgsound)$/.test(kind))break;
+  }
+  if(!valid)throw new Error('완전한 HTML 문서를 선택해 주세요.');
+  return {at,spans,meta};
+}
+
+function fileInfo(path,txt){
+ const known=seed.find(r=>r.path===path);
+ let m={};try{m=inspect(txt).meta}catch{}
+ const guess=path.split('/').slice(1)[0].replace(/\.html?$/i,'').replace(/[_-]/g,' ');
+ const val=(s,n)=>String(s||'').replace(/\s+/g,' ').trim().slice(0,n);
+ return {path,title:val(m.title||known?.title||guess,180),desc:val(m.description||known?.desc,480),cat:val(m['archive-category']||known?.cat||'기타',32),date:/^\d{4}-\d\d-\d\d$/.test(m['archive-date'])?m['archive-date']:(known?.date||'')}
+}
+async function getMeta(path,force){
+ const res=await fetch(pageLink(path),{cache:force?'reload':'no-cache',mode:'same-origin'});
+ if(!res.ok)throw Error('read');
+ let text='';
+ if(res.body&&window.TextDecoder){
+ const reader=res.body.getReader(),dec=new TextDecoder();
+ try{while(text.length<524288){const chunk=await reader.read();if(chunk.done)break;text+=dec.decode(chunk.value,{stream:true});if(/<\/head\s*>/i.test(text))break}text+=dec.decode()}finally{reader.cancel().catch(()=>{})}
+ }else text=await res.text();
+ return fileInfo(path,text)
+}
+async function listing(){
+ try{
+ const v=await fetch('catalog.json',{cache:'no-store',mode:'same-origin'});
+ if(!v.ok)throw Error('missing');
+ const list=await v.json();if(Array.isArray(list)&&list.some(safePath))return list;
+ }catch{}
+ const u='https://api.github.com/repos/tychess7/html-shelf/git/trees/main?recursive=1';
+ const v=await fetch(u,{cache:'no-store',credentials:'omit'});if(!v.ok)throw Error('unavailable');
+ const tree=await v.json();if(!tree.tree||tree.truncated)throw Error('truncated');
+ return tree.tree.filter(r=>r.type==='blob').map(r=>r.path)
+}
+async function refresh(force=false){
+ const msg=$('#message'),reload=$('#reload');reload.disabled=true;
+ if(location.protocol==='file:'){msg.hidden=false;msg.textContent='오프라인 미리보기입니다. 새 문서는 배포된 문서함에서 확인할 수 있습니다.';reload.disabled=false;return}
+ msg.hidden=false;msg.textContent='목록을 확인하고 있습니다.';
+ try{
+ const paths=[...new Set((await listing()).filter(safePath))];if(!paths.length)throw Error('empty');
+ let i=0,bad=0;const out=[];
+ async function job(){while(i<paths.length){let p=paths[i++];try{out.push(await getMeta(p,force))}catch{bad++;out.push(fileInfo(p,''))}}}
+ await Promise.all(Array.from({length:Math.min(6,paths.length)},job));lib=out;draw();msg.hidden=bad===0;
+ if(bad)msg.textContent=bad+'개 문서의 정보를 읽지 못했습니다. 배포 후 새로고침해 주세요.';else if(force)say('목록을 새로 불러왔습니다.')
+ }catch{msg.textContent='서버 목록을 불러오지 못해 기본 문서를 표시합니다. 잠시 후 새로고침해 주세요.'}
+ finally{reload.disabled=false}
+}
+$('#clear').onclick=()=>{$('#q').value='';tab='all';draw()};
+$('#q').oninput=draw;$('#sort').onchange=draw;$('#reload').onclick=()=>refresh(true);
+draw();refresh();
+</script></body></html>
